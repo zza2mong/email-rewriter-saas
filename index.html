@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -21,16 +21,20 @@
         .ad-banner { background-color: var(--input-bg); border: 1px dashed var(--border-color); border-radius: 12px; height: 90px; display: flex; justify-content: center; align-items: center; color: var(--text-muted); font-size: 14px; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 30px; font-weight: 500; }
         
         .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+        .header-right { display: flex; align-items: center; gap: 16px; }
         .badge-tag { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-muted); border: 1px solid var(--border-color); border-radius: 50px; padding: 8px 18px; }
         
+        .ui-lang-select { background-color: transparent; border: 1px solid var(--border-color); color: var(--text-main); border-radius: 50px; padding: 4px 12px; font-size: 12px; font-weight: 600; outline: none; cursor: pointer; }
+        .ui-lang-select option { color: #1A1A1A; }
+
         .theme-switch-wrapper { display: flex; align-items: center; }
-        .theme-switch { display: inline-block; height: 32px; position: relative; width: 64px; }
+        .theme-switch { display: inline-block; height: 32px; position: relative; width: 64px; margin-bottom: 0; }
         .theme-switch input { display: none; }
         .slider { background-color: var(--border-color); bottom: 0; cursor: pointer; left: 0; position: absolute; right: 0; top: 0; transition: .4s; border-radius: 32px; display: flex; align-items: center; justify-content: space-between; padding: 0 8px; }
         .slider .sun, .slider .moon { font-size: 14px; z-index: 1; }
-        .slider:before { background-color: var(--text-main); bottom: 4px; content: ""; height: 24px; left: 4px; position: absolute; transition: .4s; width: 24px; border-radius: 50%; z-index: 2; }
+        .slider:before { background-color: var(--text-main); bottom: 4px; content: ""; height: 24px; left: 4px; position: absolute; transition: .4s; width: 24px; border-radius: 50%; z-index: 2; transform: translateX(32px); background-color: var(--accent-color); }
+        input:not(:checked) + .slider:before { transform: translateX(0); background-color: var(--text-main); }
         input:checked + .slider { background-color: var(--input-bg); border: 1px solid var(--border-color); }
-        input:checked + .slider:before { transform: translateX(32px); background-color: var(--accent-color); }
         
         h2 { font-size: 38px; font-weight: 700; letter-spacing: -1px; margin-bottom: 12px; }
         p.subtitle { color: var(--text-muted); font-size: 16px; margin-bottom: 35px; line-height: 1.6; }
@@ -56,7 +60,7 @@
         .api-header { display: flex; align-items: center; margin-bottom: 10px; }
         .api-header label { font-size: 13px; font-weight: 700; text-transform: uppercase; margin: 0; letter-spacing: 0.5px; }
         .api-input-group { display: flex; gap: 12px; margin-bottom: 12px; }
-        .provider-select { width: 45%; border-radius: 10px !important; height: 48px; line-height: 46px; padding: 0 40px 0 16px; font-size: 14px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
+        .provider-select { width: 45%; border-radius: 10px !important; height: 48px; line-height: 46px; padding: 0 40px 0 16px; font-size: 14px; font-weight: 500; }
         .api-key-input { width: 55%; height: 48px; border-radius: 10px; font-size: 14px; }
         
         .api-guide-link { font-size: 13px; color: var(--text-muted); text-decoration: underline; cursor: pointer; font-weight: 500; transition: color 0.2s; }
@@ -68,14 +72,10 @@
         .premium-desc { font-size: 14px; color: var(--text-main); margin-bottom: 20px; line-height: 1.6; opacity: 0.85; }
         
         .payment-options-container { display: flex; flex-direction: column; gap: 10px; }
-        .btn-pay { display: flex; align-items: center; justify-content: center; width: 100%; border-radius: 10px; padding: 12px; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s; border: 1px solid transparent; }
+        .btn-pay { display: flex; align-items: center; justify-content: center; width: 100%; border-radius: 10px; padding: 14px; font-size: 15px; font-weight: 600; cursor: pointer; transition: all 0.2s; border: 1px solid transparent; }
         .btn-pay:hover { opacity: 0.9; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
-        .btn-pay i { margin-right: 8px; font-size: 18px; }
-        
-        .btn-stripe { background-color: #5469d4; color: #FFFFFF; }
         .btn-paypal { background-color: #ffc439; color: #003087; border-color: #E2A822; }
-        .btn-applepay { background-color: #FFFFFF; color: #000000; border: 1px solid #000000; }
-        [data-theme="dark"] .btn-applepay { background-color: #E0E0E0; border-color: #E0E0E0; }
+        .btn-paypal i { margin-right: 8px; font-size: 20px; }
         
         .btn-submit { background-color: var(--btn-bg); color: var(--btn-text); font-size: 16px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; border: none; border-radius: 50px; padding: 20px 35px; width: 100%; cursor: pointer; transition: all 0.3s ease; }
         .btn-submit:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(0,0,0,0.12); opacity: 0.95; }
@@ -86,14 +86,13 @@
         .modal-body { padding: 24px; font-size: 16px; line-height: 1.7; }
         .close { color: var(--text-main); font-size: 28px; }
         .beginner-box { background-color: var(--input-bg); border-radius: 12px; padding: 18px; margin-bottom: 24px; font-size: 14px; border: 1px solid var(--border-color); line-height: 1.6; }
-        .api-links-list li { margin-bottom: 12px; }
         
         .result-container { display: none; margin-top: 24px; position: relative; }
         .result-box { background-color: var(--input-bg); border: 1px solid var(--border-color); border-radius: 16px; padding: 24px; padding-bottom: 70px; white-space: pre-wrap; font-size: 16px; line-height: 1.7; min-height: 150px; }
         .btn-copy { position: absolute; bottom: 16px; right: 16px; background-color: var(--text-main); color: var(--card-bg); border: none; border-radius: 8px; padding: 10px 20px; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 8px; }
         .btn-copy:hover { opacity: 0.8; transform: translateY(-1px); }
         
-        @media (max-width: 768px) { .saas-container { padding: 35px 25px; } .monetization-grid { grid-template-columns: 1fr; } .options-row { flex-direction: column; } }
+        @media (max-width: 768px) { .saas-container { padding: 35px 25px; } .monetization-grid { grid-template-columns: 1fr; } .options-row { flex-direction: column; } .header-right { flex-direction: column; align-items: flex-end; gap: 10px; } }
     </style>
 </head>
 <body>
@@ -105,61 +104,56 @@
 
         <div class="header-top">
             <div class="badge-tag">AI Composer</div>
-            <div class="theme-switch-wrapper" title="Toggle Dark Mode">
-                <label class="theme-switch" for="checkbox">
-                    <input type="checkbox" id="checkbox" />
-                    <div class="slider">
-                        <span class="moon">🌙</span>
-                        <span class="sun">☀️</span>
-                    </div>
-                </label>
+            <div class="header-right">
+                <select id="uiLangSelect" class="ui-lang-select">
+                    <option value="English">English</option>
+                    <option value="Spanish">Español</option>
+                    <option value="Chinese">中文</option>
+                    <option value="Hindi">हिन्दी</option>
+                    <option value="Arabic">العربية</option>
+                    <option value="French">Français</option>
+                    <option value="German">Deutsch</option>
+                    <option value="Japanese">日本語</option>
+                    <option value="Korean">한국어</option>
+                </select>
+                <div class="theme-switch-wrapper" title="Toggle Dark Mode">
+                    <label class="theme-switch" for="checkbox">
+                        <input type="checkbox" id="checkbox" checked />
+                        <div class="slider">
+                            <span class="moon">🌙</span>
+                            <span class="sun">☀️</span>
+                        </div>
+                    </label>
+                </div>
             </div>
         </div>
 
-        <h2>Smart Email Rewriter</h2>
-        <p class="subtitle">Draft your email in any language. We will refine the tone, fix the grammar, and perfectly translate it into your target language.</p>
+        <h2 id="t-title">Smart Email Rewriter</h2>
+        <p class="subtitle" id="t-subtitle">Draft your email in any language. We will refine the tone, fix the grammar, and perfectly translate it into your target language.</p>
 
         <form id="emailForm">
             <textarea id="emailInput" class="form-control" placeholder="Paste your rough draft here..." required></textarea>
             
             <div class="options-row">
                 <select id="targetLang" class="form-control" required>
-                    <option value="" disabled selected>Target Language</option>
-                    <option value="English">English</option>
-                    <option value="Spanish">Spanish</option>
-                    <option value="Chinese (Mandarin)">Chinese (Mandarin)</option>
-                    <option value="Hindi">Hindi</option>
-                    <option value="Arabic">Arabic</option>
-                    <option value="French">French</option>
-                    <option value="German">German</option>
-                    <option value="Japanese">Japanese</option>
-                    <option value="Korean">Korean</option>
+                    <!-- Options populated by JS -->
                 </select>
                 
                 <select id="targetTone" class="form-control" required>
-                    <option value="" disabled selected>Select Tone</option>
-                    <option value="Professional / Formal">Professional / Formal</option>
-                    <option value="Friendly / Casual">Friendly / Casual</option>
-                    <option value="Persuasive / Sales">Persuasive / Sales</option>
-                    <option value="Apologetic / Polite">Apologetic / Polite</option>
-                    <option value="Urgent / Direct">Urgent / Direct</option>
-                    <option value="Enthusiastic / Excited">Enthusiastic / Excited</option>
-                    <option value="Empathetic / Understanding">Empathetic / Understanding</option>
-                    <option value="Humorous / Witty">Humorous / Witty</option>
+                    <!-- Options populated by JS -->
                 </select>
             </div>
 
             <div class="monetization-grid">
-                <!-- Left: API Key Input (Free/BYOK) -->
                 <div class="api-section">
                     <div>
                         <div class="free-limit-status">
-                            <div class="status-dot"></div> <span id="limitDisplay">5</span>&nbsp;Free Requests Left Today
+                            <div class="status-dot"></div> <span id="limitDisplay">5</span>&nbsp;<span id="t-freeLimit">Free Requests Left Today</span>
                         </div>
                         <div class="api-header">
-                            <label id="apiKeyLabel">USE YOUR API KEY</label>
+                            <label id="t-useApiLabel">USE YOUR API KEY</label>
                         </div>
-                        <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">Limits reset every day. Bypass daily limits by connecting your own key.</p>
+                        <p id="t-bypassDesc" style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">Limits reset every day. Bypass daily limits by connecting your own key.</p>
                     </div>
                     
                     <div>
@@ -171,51 +165,43 @@
                             </select>
                             <input class="form-control api-key-input" type="password" id="apiKey" placeholder="sk-...">
                         </div>
-                        <a class="api-guide-link" data-toggle="modal" data-target="#apiModal">How to get a key?</a>
+                        <a id="t-howToGet" class="api-guide-link" data-toggle="modal" data-target="#apiModal">How to get a key?</a>
                     </div>
                 </div>
 
-                <!-- Right: Premium Subscription -->
                 <div class="premium-section">
                     <div>
-                        <div class="premium-title"><i class="fa-solid fa-crown"></i> Premium Access</div>
-                        <p class="premium-desc">
+                        <div class="premium-title"><i class="fa-solid fa-crown"></i> <span id="t-premiumTitle">Premium Access</span></div>
+                        <p class="premium-desc" id="t-premiumDesc">
                             Don't want to mess with API keys?<br>
                             Get <strong>unlimited access</strong> for $19/year.
                         </p>
                     </div>
                     <div class="payment-options-container">
-                        <button type="button" class="btn-pay btn-stripe" onclick="window.location.href='YOUR_STRIPE_LINK_HERE'">
-                            <i class="fa-regular fa-credit-card"></i> Pay with Credit Card
-                        </button>
                         <button type="button" class="btn-pay btn-paypal" onclick="window.location.href='YOUR_PAYPAL_LINK_HERE'">
-                            <i class="fa-brands fa-paypal"></i> Pay with PayPal
-                        </button>
-                        <button type="button" class="btn-pay btn-applepay" onclick="window.location.href='YOUR_STRIPE_LINK_HERE'">
-                            <i class="fa-brands fa-apple"></i> Apple Pay &nbsp;<span style="font-weight: 400; color: var(--text-muted);">/</span>&nbsp; <i class="fa-brands fa-google" style="margin-left: 4px;"></i> Google Pay
+                            <i class="fa-brands fa-paypal"></i> <span id="t-btnPay">Pay with PayPal</span>
                         </button>
                     </div>
                 </div>
             </div>
 
-            <button id="submitBtn" type="submit" class="btn-submit">Rewrite & Translate</button>
+            <button id="submitBtn" type="submit" class="btn-submit"><span id="t-btnRewrite">Rewrite & Translate</span></button>
             
-            <!-- Result Display Container -->
             <div id="resultContainer" class="result-container">
                 <div id="resultBox" class="result-box"></div>
                 <button type="button" class="btn-copy" onclick="copyResult()">
-                    <i class="fa-regular fa-copy"></i> Copy Text
+                    <i class="fa-regular fa-copy"></i> <span id="t-btnCopy">Copy Text</span>
                 </button>
             </div>
         </form>
     </div>
 
-    <!-- API Guide Modal -->
+    <!-- API Modal -->
     <div class="modal fade" id="apiModal" tabindex="-1" role="dialog" aria-hidden="true">
       <div class="modal-dialog modal-dialog-centered" role="document">
         <div class="modal-content">
           <div class="modal-header">
-            <h5 class="modal-title" style="font-weight: 700;">How to get your API Key</h5>
+            <h5 class="modal-title" style="font-weight: 700;">API Key Guide</h5>
             <button type="button" class="close" data-dismiss="modal" aria-label="Close">
               <span aria-hidden="true">&times;</span>
             </button>
@@ -223,18 +209,9 @@
           <div class="modal-body">
             <div class="beginner-box">
                 <strong><i class="fa-regular fa-lightbulb"></i> What is an API key?</strong><br>
-                It's a secure password that lets this app use AI directly through your account, saving you expensive monthly fees!
+                It's a secure password that lets this app use AI directly through your account.
             </div>
-            <p style="font-weight: 600; margin-bottom: 12px;">Select your preferred AI provider to get a key:</p>
-            <ul class="api-links-list" style="padding-left: 20px; margin-bottom: 25px;">
-                <li><strong>OpenAI:</strong> Visit <a href="https://platform.openai.com/api-keys" target="_blank" style="color:var(--accent-color); font-weight:bold;">OpenAI Platform</a>, log in, and click "+ Create new secret key".</li>
-                <li><strong>Anthropic:</strong> Visit <a href="https://console.anthropic.com/settings/keys" target="_blank" style="color:var(--accent-color); font-weight:bold;">Anthropic Console</a> and create a key.</li>
-                <li><strong>Google Gemini:</strong> Visit <a href="https://aistudio.google.com/app/apikey" target="_blank" style="color:var(--accent-color); font-weight:bold;">Google AI Studio</a> and generate a key.</li>
-            </ul>
-            <p style="margin-bottom: 12px;">Once generated, simply copy the text and paste it into our input box.</p>
-            <p style="color: var(--text-muted); font-size: 13px; margin: 0; text-align: center;">
-                <em><i class="fa-solid fa-lock"></i> Your key is stored safely in your browser and is never saved on our servers.</em>
-            </p>
+            <p>Visit <strong>OpenAI</strong>, <strong>Anthropic</strong>, or <strong>Google AI Studio</strong> to generate a secret key. Copy and paste it into the box.</p>
           </div>
         </div>
       </div>
@@ -245,40 +222,193 @@
 <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 
 <script>
-    // Theme Toggle Logic
+    // --- Constant Values for AI Prompting (Never Translated) ---
+    const langValues = ["English", "Spanish", "Chinese (Mandarin)", "Hindi", "Arabic", "French", "German", "Japanese", "Korean"];
+    const toneValues = ["Professional / Formal", "Friendly / Casual", "Persuasive / Sales", "Apologetic / Polite", "Urgent / Direct", "Enthusiastic / Excited", "Humorous / Witty"];
+
+    // --- UI Translation Dictionary ---
+    const translations = {
+        "English": {
+            title: "Smart Email Rewriter",
+            subtitle: "Draft your email in any language. We will refine the tone, fix the grammar, and perfectly translate it into your target language.",
+            placeholder: "Paste your rough draft here...",
+            targetLangPlaceholder: "Target Language",
+            langs: ["English", "Spanish", "Chinese (Mandarin)", "Hindi", "Arabic", "French", "German", "Japanese", "Korean"],
+            targetTonePlaceholder: "Select Tone",
+            tones: ["Professional / Formal", "Friendly / Casual", "Persuasive / Sales", "Apologetic / Polite", "Urgent / Direct", "Enthusiastic / Excited", "Humorous / Witty"],
+            freeLimit: "Free Requests Left Today",
+            useApiLabel: "USE YOUR API KEY",
+            bypassDesc: "Limits reset every day. Bypass daily limits by connecting your own key.",
+            howToGet: "How to get a key?",
+            premiumTitle: "Premium Access",
+            premiumDesc: "Don't want to mess with API keys?<br>Get <strong>unlimited access</strong> for $19/year.",
+            btnPay: "Pay with PayPal",
+            btnRewrite: "Rewrite & Translate",
+            btnCopy: "Copy Text"
+        },
+        "Korean": {
+            title: "스마트 이메일 작성기",
+            subtitle: "어떤 언어로든 초안을 작성하세요. 톤을 다듬고 문법을 수정하여 원하는 언어로 완벽하게 번역해 드립니다.",
+            placeholder: "여기에 초안을 붙여넣으세요...",
+            targetLangPlaceholder: "도착 언어 선택",
+            langs: ["영어", "스페인어", "중국어", "힌디어", "아랍어", "프랑스어", "독일어", "일본어", "한국어"],
+            targetTonePlaceholder: "어조 선택",
+            tones: ["전문적인 / 격식 있는", "친근한 / 편안한", "설득력 있는 / 영업용", "사과하는 / 정중한", "긴급한 / 단도직입적인", "열정적인 / 신나는", "유머러스한 / 재치 있는"],
+            freeLimit: "오늘 남은 무료 횟수",
+            useApiLabel: "API 키 사용하기",
+            bypassDesc: "매일 한도가 초기화됩니다. 본인의 API 키를 연결하여 제한 없이 사용하세요.",
+            howToGet: "API 키 발급 방법?",
+            premiumTitle: "프리미엄 엑세스",
+            premiumDesc: "API 키 설정이 번거로우신가요?<br>연 19달러로 <strong>무제한 사용</strong>을 누려보세요.",
+            btnPay: "페이팔로 결제하기",
+            btnRewrite: "번역 및 재작성",
+            btnCopy: "텍스트 복사"
+        },
+        "Spanish": {
+            title: "Reescritor de Correos",
+            subtitle: "Redacte su correo en cualquier idioma. Refinaremos el tono y lo traduciremos perfectamente.",
+            placeholder: "Pegue su borrador aquí...",
+            targetLangPlaceholder: "Idioma de destino",
+            langs: ["Inglés", "Español", "Chino", "Hindi", "Árabe", "Francés", "Alemán", "Japonés", "Coreano"],
+            targetTonePlaceholder: "Seleccionar Tono",
+            tones: ["Profesional / Formal", "Amigable / Casual", "Persuasivo / Ventas", "Apologético / Educado", "Urgente / Directo", "Entusiasta / Emocionado", "Humorístico / Ingenioso"],
+            freeLimit: "Solicitudes gratuitas hoy",
+            useApiLabel: "USA TU CLAVE API",
+            bypassDesc: "Los límites se restablecen a diario. Conecte su clave para evitar límites.",
+            howToGet: "¿Cómo obtener una clave?",
+            premiumTitle: "Acceso Premium",
+            premiumDesc: "¿No quiere usar claves API?<br>Obtenga <strong>acceso ilimitado</strong> por $19/año.",
+            btnPay: "Pagar con PayPal",
+            btnRewrite: "Reescribir y Traducir",
+            btnCopy: "Copiar Texto"
+        },
+        "Chinese": {
+            title: "智能邮件重写器",
+            subtitle: "用任何语言起草您的电子邮件。我们将完善语气并完美翻译。",
+            placeholder: "在这里粘贴您的草稿...",
+            targetLangPlaceholder: "目标语言",
+            langs: ["英语", "西班牙语", "中文", "印地语", "阿拉伯语", "法语", "德语", "日语", "韩语"],
+            targetTonePlaceholder: "选择语气",
+            tones: ["专业 / 正式", "友好 / 随意", "有说服力 / 销售", "抱歉 / 礼貌", "紧急 / 直接", "热情 / 激动", "幽默 / 风趣"],
+            freeLimit: "今日剩余免费次数",
+            useApiLabel: "使用您的 API 密钥",
+            bypassDesc: "限制每天重置。通过连接自己的密钥来绕过限制。",
+            howToGet: "如何获取密钥？",
+            premiumTitle: "高级访问",
+            premiumDesc: "不想处理 API 密钥？<br>每年 $19 获取<strong>无限访问权限</strong>。",
+            btnPay: "使用 PayPal 付款",
+            btnRewrite: "重写和翻译",
+            btnCopy: "复制文本"
+        },
+        "Japanese": {
+            title: "スマートメールリライター",
+            subtitle: "どの言語でも下書きを作成できます。トーンを調整し、完璧に翻訳します。",
+            placeholder: "ここに下書きを貼り付けてください...",
+            targetLangPlaceholder: "ターゲット言語",
+            langs: ["英語", "スペイン語", "中国語", "ヒンディー語", "アラビア語", "フランス語", "ドイツ語", "日本語", "韓国語"],
+            targetTonePlaceholder: "トーンを選択",
+            tones: ["プロフェッショナル / フォーマル", "フレンドリー / カジュアル", "説得力のある / 営業向け", "謝罪 / 丁寧", "緊急 / 直接的", "熱狂的 / 興奮", "ユーモラス / 機知に富んだ"],
+            freeLimit: "本日の残り無料リクエスト",
+            useApiLabel: "APIキーを使用",
+            bypassDesc: "制限は毎日リセットされます。APIキーを接続して制限を解除してください。",
+            howToGet: "キーの取得方法は？",
+            premiumTitle: "プレミアムアクセス",
+            premiumDesc: "APIキーの設定が面倒ですか？<br>年間19ドルで<strong>無制限アクセス</strong>。",
+            btnPay: "PayPalで支払う",
+            btnRewrite: "リライト＆翻訳",
+            btnCopy: "テキストをコピー"
+        },
+        "Hindi": { title: "स्मार्ट ईमेल रीराइटर", subtitle: "किसी भी भाषा में अपना ड्राफ्ट लिखें। हम टोन को परिष्कृत करेंगे और अनुवाद करेंगे।", placeholder: "अपना ड्राफ्ट यहाँ पेस्ट करें...", targetLangPlaceholder: "लक्षित भाषा", langs: ["अंग्रेजी", "स्पेनिश", "चीनी", "हिंदी", "अरबी", "फ्रेंच", "जर्मन", "जापानी", "कोरियाई"], targetTonePlaceholder: "टोन चुनें", tones: ["पेशेवर / औपचारिक", "अनुकूल / अनौपचारिक", "प्रेरक / बिक्री", "क्षमाप्रार्थी / विनम्र", "तत्काल / प्रत्यक्ष", "उत्साही / उत्साहित", "विनोदी / मजाकिया"], freeLimit: "आज के मुफ्त अनुरोध", useApiLabel: "अपनी API कुंजी का उपयोग करें", bypassDesc: "सीमा प्रतिदिन रीसेट होती है। कुंजी कनेक्ट करें।", howToGet: "कुंजी कैसे प्राप्त करें?", premiumTitle: "प्रीमियम एक्सेस", premiumDesc: "$19/वर्ष के लिए असीमित एक्सेस प्राप्त करें।", btnPay: "PayPal से भुगतान करें", btnRewrite: "पुनर्लेखन और अनुवाद", btnCopy: "कॉपी करें" },
+        "Arabic": { title: "المُعيد الذكي لصياغة البريد", subtitle: "اكتب مسودتك بأي لغة وسنقوم بتحسينها وترجمتها.", placeholder: "ضع مسودتك هنا...", targetLangPlaceholder: "اللغة المستهدفة", langs: ["الإنجليزية", "الإسبانية", "الصينية", "الهندية", "العربية", "الفرنسية", "الألمانية", "اليابانية", "الكورية"], targetTonePlaceholder: "اختر النبرة", tones: ["مهني / رسمي", "ودي / غير رسمي", "مقنع / مبيعات", "اعتذاري / مهذب", "عاجل / مباشر", "متحمس / منفعل", "فكاهي / بارع"], freeLimit: "الطلبات المجانية المتبقية اليوم", useApiLabel: "استخدم مفتاح API الخاص بك", bypassDesc: "يتم إعادة تعيين الحدود يومياً.", howToGet: "كيف أحصل على المفتاح؟", premiumTitle: "وصول مميز", premiumDesc: "احصل على وصول غير محدود مقابل 19 دولاراً سنوياً.", btnPay: "الدفع بواسطة PayPal", btnRewrite: "إعادة صياغة وترجمة", btnCopy: "نسخ النص" },
+        "French": { title: "Réécrivain d'e-mails", subtitle: "Rédigez votre e-mail dans n'importe quelle langue. Nous l'affinerons et le traduirons.", placeholder: "Collez votre brouillon ici...", targetLangPlaceholder: "Langue cible", langs: ["Anglais", "Espagnol", "Chinois", "Hindi", "Arabe", "Français", "Allemand", "Japonais", "Coréen"], targetTonePlaceholder: "Sélectionner le ton", tones: ["Professionnel / Formel", "Amical / Décontracté", "Persuasif / Ventes", "D'excuse / Poli", "Urgent / Direct", "Enthousiaste / Excité", "Humoristique / Spirituel"], freeLimit: "Requêtes gratuites restantes", useApiLabel: "UTILISEZ VOTRE CLÉ API", bypassDesc: "Les limites sont réinitialisées tous les jours.", howToGet: "Comment obtenir une clé ?", premiumTitle: "Accès Premium", premiumDesc: "Obtenez un accès illimité pour 19 $/an.", btnPay: "Payer avec PayPal", btnRewrite: "Réécrire et Traduire", btnCopy: "Copier le texte" },
+        "German": { title: "Smart E-Mail Umschreiber", subtitle: "Verfassen Sie Ihre E-Mail in einer beliebigen Sprache. Wir verfeinern den Ton und übersetzen sie.", placeholder: "Fügen Sie Ihren Entwurf hier ein...", targetLangPlaceholder: "Zielsprache", langs: ["Englisch", "Spanisch", "Chinesisch", "Hindi", "Arabisch", "Französisch", "Deutsch", "Japanisch", "Koreanisch"], targetTonePlaceholder: "Ton wählen", tones: ["Professionell / Formell", "Freundlich / Zwanglos", "Überzeugend / Verkauf", "Entschuldigend / Höflich", "Dringend / Direkt", "Enthusiastisch / Aufgeregt", "Humorvoll / Witzig"], freeLimit: "Kostenlose Anfragen heute", useApiLabel: "API-SCHLÜSSEL VERWENDEN", bypassDesc: "Die Limits werden täglich zurückgesetzt.", howToGet: "Wie bekomme ich einen Schlüssel?", premiumTitle: "Premium Zugang", premiumDesc: "Erhalten Sie unbegrenzten Zugang für 19 $/Jahr.", btnPay: "Mit PayPal bezahlen", btnRewrite: "Umschreiben & Übersetzen", btnCopy: "Text kopieren" }
+    };
+
+    // Function to populate / update Select Dropdowns
+    function updateDropdowns(langObj) {
+        const langSelect = document.getElementById('targetLang');
+        const toneSelect = document.getElementById('targetTone');
+        
+        // Save current selection to restore after replacing HTML
+        const currentLangVal = langSelect.value;
+        const currentToneVal = toneSelect.value;
+
+        // Build HTML for Target Language
+        let langHtml = `<option value="" disabled ${currentLangVal === "" ? "selected" : ""}>${langObj.targetLangPlaceholder}</option>`;
+        langValues.forEach((val, i) => {
+            langHtml += `<option value="${val}" ${currentLangVal === val ? "selected" : ""}>${langObj.langs[i]}</option>`;
+        });
+        langSelect.innerHTML = langHtml;
+
+        // Build HTML for Target Tone
+        let toneHtml = `<option value="" disabled ${currentToneVal === "" ? "selected" : ""}>${langObj.targetTonePlaceholder}</option>`;
+        toneValues.forEach((val, i) => {
+            toneHtml += `<option value="${val}" ${currentToneVal === val ? "selected" : ""}>${langObj.tones[i]}</option>`;
+        });
+        toneSelect.innerHTML = toneHtml;
+    }
+
+    // Initialize Dropdowns on Page Load (Default English)
+    updateDropdowns(translations["English"]);
+
+    // UI Language Change Event
+    document.getElementById('uiLangSelect').addEventListener('change', function(e) {
+        const lang = e.target.value;
+        const t = translations[lang];
+        
+        document.getElementById('t-title').innerText = t.title;
+        document.getElementById('t-subtitle').innerText = t.subtitle;
+        document.getElementById('emailInput').placeholder = t.placeholder;
+        document.getElementById('t-freeLimit').innerText = t.freeLimit;
+        document.getElementById('t-useApiLabel').innerText = t.useApiLabel;
+        document.getElementById('t-bypassDesc').innerText = t.bypassDesc;
+        document.getElementById('t-howToGet').innerText = t.howToGet;
+        document.getElementById('t-premiumTitle').innerText = t.premiumTitle;
+        document.getElementById('t-premiumDesc').innerHTML = t.premiumDesc;
+        document.getElementById('t-btnPay').innerText = t.btnPay;
+        document.getElementById('t-btnRewrite').innerText = t.btnRewrite;
+        document.getElementById('t-btnCopy').innerText = t.btnCopy;
+
+        // Update Dropdown Options
+        updateDropdowns(t);
+    });
+
+    // Theme Toggle Logic (Default Dark)
     const toggleSwitch = document.querySelector('.theme-switch input[type="checkbox"]');
-    if (localStorage.getItem('theme') === 'dark') {
+    if (localStorage.getItem('theme') === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+        toggleSwitch.checked = false;
+    } else {
         document.documentElement.setAttribute('data-theme', 'dark');
         toggleSwitch.checked = true;
+        localStorage.setItem('theme', 'dark');
     }
+
     toggleSwitch.addEventListener('change', (e) => {
         const theme = e.target.checked ? 'dark' : 'light';
         document.documentElement.setAttribute('data-theme', theme);
         localStorage.setItem('theme', theme);
     });
 
-    // API Provider Change Logic
+    // API Provider
     document.getElementById('apiProvider').addEventListener('change', function(e) {
-        const placeholders = { 'openai': 'sk-...', 'anthropic': 'sk-ant-...', 'gemini': 'AIzaSy...' };
-        document.getElementById('apiKey').placeholder = placeholders[e.target.value];
+        const pl = { 'openai': 'sk-...', 'anthropic': 'sk-ant-...', 'gemini': 'AIzaSy...' };
+        document.getElementById('apiKey').placeholder = pl[e.target.value];
     });
 
-    // Free Limit LocalStorage Logic (Reset with _v2 to clear old cache)
+    // Daily Limit
     const LIMIT = 5;
     let today = new Date().toDateString();
-    let usageData = JSON.parse(localStorage.getItem('saas_usage_v2')) || { date: today, count: LIMIT };
-    
+    let usageData = JSON.parse(localStorage.getItem('saas_usage_v3')) || { date: today, count: LIMIT };
     if (usageData.date !== today) {
         usageData = { date: today, count: LIMIT };
-        localStorage.setItem('saas_usage_v2', JSON.stringify(usageData));
+        localStorage.setItem('saas_usage_v3', JSON.stringify(usageData));
     }
-    
     document.getElementById('limitDisplay').innerText = usageData.count;
 
-    // Form Submit Logic
+    // Form Submit
     document.getElementById('emailForm').addEventListener('submit', async function(e) {
         e.preventDefault();
-        
         const apiKey = document.getElementById('apiKey').value.trim();
         const emailInput = document.getElementById('emailInput').value;
         const targetLang = document.getElementById('targetLang').value;
@@ -287,70 +417,46 @@
         const resultContainer = document.getElementById('resultContainer');
         const resultBox = document.getElementById('resultBox');
 
-        // Check limit
         if (!apiKey && usageData.count <= 0) {
-            alert("You have used all your free requests for today. Please enter your API key or upgrade to Premium.");
+            alert("Limit reached. Please enter API key or upgrade.");
             return;
         }
 
-        btn.innerText = "Generating...";
-        btn.style.opacity = "0.7";
-        btn.disabled = true;
+        btn.style.opacity = "0.7"; btn.disabled = true;
         resultContainer.style.display = "none";
 
         try {
             const response = await fetch('/api/rewrite', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    emailText: emailInput,
-                    targetLang: targetLang,
-                    targetTone: targetTone,
-                    userApiKey: apiKey
-                })
+                body: JSON.stringify({ emailText: emailInput, targetLang: targetLang, targetTone: targetTone, userApiKey: apiKey })
             });
-
             const data = await response.json();
-
-            if (!response.ok) {
-                throw new Error(data.error || 'Failed to generate content.');
-            }
+            if (!response.ok) throw new Error(data.error || 'Failed.');
 
             resultBox.innerText = data.result;
             resultContainer.style.display = "block";
 
             if (!apiKey) {
                 usageData.count -= 1;
-                localStorage.setItem('saas_usage_v2', JSON.stringify(usageData));
+                localStorage.setItem('saas_usage_v3', JSON.stringify(usageData));
                 document.getElementById('limitDisplay').innerText = usageData.count;
             }
-
         } catch (error) {
             alert("Error: " + error.message);
         } finally {
-            btn.innerText = "Rewrite & Translate";
-            btn.style.opacity = "1";
-            btn.disabled = false;
+            btn.style.opacity = "1"; btn.disabled = false;
         }
     });
 
-    // Copy to Clipboard Function
+    // Copy Text
     function copyResult() {
         const textToCopy = document.getElementById('resultBox').innerText;
+        const currentLang = document.getElementById('uiLangSelect').value;
         navigator.clipboard.writeText(textToCopy).then(() => {
-            const copyBtn = document.querySelector('.btn-copy');
-            const originalHTML = copyBtn.innerHTML;
-            
-            copyBtn.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
-            copyBtn.style.backgroundColor = "var(--success-color)";
-            
-            setTimeout(() => {
-                copyBtn.innerHTML = originalHTML;
-                copyBtn.style.backgroundColor = "var(--text-main)";
-            }, 2000);
-        }).catch(err => {
-            console.error('Failed to copy text: ', err);
-            alert("Failed to copy to clipboard.");
+            const copyBtn = document.getElementById('t-btnCopy');
+            copyBtn.innerText = 'Copied!';
+            setTimeout(() => { copyBtn.innerText = translations[currentLang].btnCopy; }, 2000);
         });
     }
 </script>
