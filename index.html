@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Email Composer</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root { --bg-color: #F7F5F2; --card-bg: #FFFFFF; --text-main: #1A1A1A; --text-muted: #888888; --accent-color: #D5C3B1; --input-bg: #Faf9f7; --border-color: #EAE6DF; --btn-bg: #1A1A1A; --btn-text: #FFFFFF; --success-color: #2e7d32; --premium-bg: #FFFBF0; --premium-border: #F6E5B3; --premium-text: #B48811; }
+        [data-theme="dark"] { --bg-color: #121212; --card-bg: #1E1E1E; --text-main: #F5F5F5; --text-muted: #AAAAAA; --accent-color: #A69280; --input-bg: #2C2C2C; --border-color: #3D3D3D; --btn-bg: #F5F5F5; --btn-text: #1A1A1A; --success-color: #66bb6a; --premium-bg: #2A261B; --premium-border: #524726; --premium-text: #E8C15A; }
+        * { box-sizing: border-box; }
+        body { background-color: var(--bg-color); font-family: 'Montserrat', sans-serif; color: var(--text-main); display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 20px; transition: background-color 0.3s ease, color 0.3s ease; }
+        .saas-container { background-color: var(--card-bg); width: 100%; max-width: 800px; border-radius: 24px; padding: 50px 60px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.05); transition: background-color 0.3s ease; }
+        
+        .ad-banner { background-color: var(--input-bg); border: 1px dashed var(--border-color); border-radius: 12px; height: 90px; display: flex; justify-content: center; align-items: center; color: var(--text-muted); font-size: 14px; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 30px; font-weight: 500; }
+        
+        .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+        .badge-tag { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-muted); border: 1px solid var(--border-color); border-radius: 50px; padding: 8px 18px; }
+        
+        .theme-switch-wrapper { display: flex; align-items: center; }
+        .theme-switch { display: inline-block; height: 32px; position: relative; width: 64px; }
+        .theme-switch input { display: none; }
+        .slider { background-color: var(--border-color); bottom: 0; cursor: pointer; left: 0; position: absolute; right: 0; top: 0; transition: .4s; border-radius: 32px; display: flex; align-items: center; justify-content: space-between; padding: 0 8px; }
+        .slider .sun, .slider .moon { font-size: 14px; z-index: 1; }
+        .slider:before { background-color: var(--text-main); bottom: 4px; content: ""; height: 24px; left: 4px; position: absolute; transition: .4s; width: 24px; border-radius: 50%; z-index: 2; }
+        input:checked + .slider { background-color: var(--input-bg); border: 1px solid var(--border-color); }
+        input:checked + .slider:before { transform: translateX(32px); background-color: var(--accent-color); }
+        
+        h2 { font-size: 38px; font-weight: 700; letter-spacing: -1px; margin-bottom: 12px; }
+        p.subtitle { color: var(--text-muted); font-size: 16px; margin-bottom: 35px; line-height: 1.6; }
+        
+        .form-control { background-color: var(--input-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 18px 22px; font-size: 16px; color: var(--text-main); box-shadow: none; transition: all 0.3s ease; }
+        .form-control:focus { background-color: var(--card-bg); border-color: var(--text-main); box-shadow: 0 0 0 4px rgba(136, 136, 136, 0.1); color: var(--text-main); }
+        
+        select.form-control { border-radius: 50px; padding: 0 26px; height: 56px; line-height: 54px; cursor: pointer; -webkit-appearance: none; appearance: none; background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23888888%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E"); background-repeat: no-repeat; background-position: right 20px top 50%; background-size: 12px auto; }
+        [data-theme="dark"] select.form-control { background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23E0E0E0%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E"); }
+        
+        textarea.form-control { resize: vertical; min-height: 250px; margin-bottom: 24px; line-height: 1.5; }
+        
+        .options-row { display: flex; gap: 16px; margin-bottom: 24px; }
+        
+        .monetization-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 35px; }
+        
+        .api-section { background-color: var(--input-bg); border: 1px dashed var(--border-color); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; }
+        .free-limit-status { display: inline-flex; align-items: center; font-size: 13px; font-weight: 600; color: var(--success-color); background: rgba(46, 125, 50, 0.1); padding: 6px 14px; border-radius: 50px; margin-bottom: 16px; width: fit-content; }
+        [data-theme="dark"] .free-limit-status { background: rgba(102, 187, 106, 0.1); }
+        .status-dot { width: 8px; height: 8px; background-color: var(--success-color); border-radius: 50%; margin-right: 8px; animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.4); } 70% { box-shadow: 0 0 0 8px rgba(76, 175, 80, 0); } 100% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0); } }
+        
+        .api-header { display: flex; align-items: center; margin-bottom: 10px; }
+        .api-header label { font-size: 13px; font-weight: 700; text-transform: uppercase; margin: 0; letter-spacing: 0.5px; }
+        .api-input-group { display: flex; gap: 12px; margin-bottom: 12px; }
+        .provider-select { width: 45%; border-radius: 10px !important; height: 48px; line-height: 46px; padding: 0 40px 0 16px; font-size: 14px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
+        .api-key-input { width: 55%; height: 48px; border-radius: 10px; font-size: 14px; }
+        
+        .api-guide-link { font-size: 13px; color: var(--text-muted); text-decoration: underline; cursor: pointer; font-weight: 500; transition: color 0.2s; }
+        .api-guide-link:hover { color: var(--text-main); }
+        
+        .premium-section { background-color: var(--premium-bg); border: 1px solid var(--premium-border); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; }
+        .premium-title { font-size: 18px; font-weight: 700; color: var(--premium-text); margin-bottom: 10px; display: flex; align-items: center; }
+        .premium-title i { margin-right: 8px; font-size: 18px; }
+        .premium-desc { font-size: 14px; color: var(--text-main); margin-bottom: 20px; line-height: 1.6; opacity: 0.85; }
+        
+        .payment-options-container { display: flex; flex-direction: column; gap: 10px; }
+        .btn-pay { display: flex; align-items: center; justify-content: center; width: 100%; border-radius: 10px; padding: 12px; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s; border: 1px solid transparent; }
+        .btn-pay:hover { opacity: 0.9; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        .btn-pay i { margin-right: 8px; font-size: 18px; }
+        
+        .btn-stripe { background-color: #5469d4; color: #FFFFFF; }
+        .btn-paypal { background-color: #ffc439; color: #003087; border-color: #E2A822; }
+        .btn-applepay { background-color: #FFFFFF; color: #000000; border: 1px solid #000000; }
+        [data-theme="dark"] .btn-applepay { background-color: #E0E0E0; border-color: #E0E0E0; }
+        
+        .btn-submit { background-color: var(--btn-bg); color: var(--btn-text); font-size: 16px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; border: none; border-radius: 50px; padding: 20px 35px; width: 100%; cursor: pointer; transition: all 0.3s ease; }
+        .btn-submit:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(0,0,0,0.12); opacity: 0.95; }
+        
+        .modal-content { background-color: var(--card-bg); color: var(--text-main); border-radius: 20px; border: 1px solid var(--border-color); }
+        .modal-header { border-bottom: 1px solid var(--border-color); padding: 20px 24px; }
+        .modal-title { font-size: 20px; }
+        .modal-body { padding: 24px; font-size: 16px; line-height: 1.7; }
+        .close { color: var(--text-main); font-size: 28px; }
+        .beginner-box { background-color: var(--input-bg); border-radius: 12px; padding: 18px; margin-bottom: 24px; font-size: 14px; border: 1px solid var(--border-color); line-height: 1.6; }
+        .api-links-list li { margin-bottom: 12px; }
+        
+        .result-container { display: none; margin-top: 24px; position: relative; }
+        .result-box { background-color: var(--input-bg); border: 1px solid var(--border-color); border-radius: 16px; padding: 24px; padding-bottom: 70px; white-space: pre-wrap; font-size: 16px; line-height: 1.7; min-height: 150px; }
+        .btn-copy { position: absolute; bottom: 16px; right: 16px; background-color: var(--text-main); color: var(--card-bg); border: none; border-radius: 8px; padding: 10px 20px; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 8px; }
+        .btn-copy:hover { opacity: 0.8; transform: translateY(-1px); }
+        
+        @media (max-width: 768px) { .saas-container { padding: 35px 25px; } .monetization-grid { grid-template-columns: 1fr; } .options-row { flex-direction: column; } }
+    </style>
+</head>
+<body>
+
+    <div class="saas-container">
+        <div class="ad-banner">
+            [ Banner Advertisement Space ]
+        </div>
+
+        <div class="header-top">
+            <div class="badge-tag">AI Composer</div>
+            <div class="theme-switch-wrapper" title="Toggle Dark Mode">
+                <label class="theme-switch" for="checkbox">
+                    <input type="checkbox" id="checkbox" />
+                    <div class="slider">
+                        <span class="moon">🌙</span>
+                        <span class="sun">☀️</span>
+                    </div>
+                </label>
+            </div>
+        </div>
+
+        <h2>Smart Email Rewriter</h2>
+        <p class="subtitle">Draft your email in any language. We will refine the tone, fix the grammar, and perfectly translate it into your target language.</p>
+
+        <form id="emailForm">
+            <textarea id="emailInput" class="form-control" placeholder="Paste your rough draft here..." required></textarea>
+            
+            <div class="options-row">
+                <select id="targetLang" class="form-control" required>
+                    <option value="" disabled selected>Target Language</option>
+                    <option value="English">English</option>
+                    <option value="Spanish">Spanish</option>
+                    <option value="Chinese (Mandarin)">Chinese (Mandarin)</option>
+                    <option value="Hindi">Hindi</option>
+                    <option value="Arabic">Arabic</option>
+                    <option value="French">French</option>
+                    <option value="German">German</option>
+                    <option value="Japanese">Japanese</option>
+                    <option value="Korean">Korean</option>
+                </select>
+                
+                <select id="targetTone" class="form-control" required>
+                    <option value="" disabled selected>Select Tone</option>
+                    <option value="Professional / Formal">Professional / Formal</option>
+                    <option value="Friendly / Casual">Friendly / Casual</option>
+                    <option value="Persuasive / Sales">Persuasive / Sales</option>
+                    <option value="Apologetic / Polite">Apologetic / Polite</option>
+                    <option value="Urgent / Direct">Urgent / Direct</option>
+                    <option value="Enthusiastic / Excited">Enthusiastic / Excited</option>
+                    <option value="Empathetic / Understanding">Empathetic / Understanding</option>
+                    <option value="Humorous / Witty">Humorous / Witty</option>
+                </select>
+            </div>
+
+            <div class="monetization-grid">
+                <!-- Left: API Key Input (Free/BYOK) -->
+                <div class="api-section">
+                    <div>
+                        <div class="free-limit-status">
+                            <div class="status-dot"></div> <span id="limitDisplay">5</span>&nbsp;Free Requests Left Today
+                        </div>
+                        <div class="api-header">
+                            <label id="apiKeyLabel">USE YOUR API KEY</label>
+                        </div>
+                        <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">Limits reset every day. Bypass daily limits by connecting your own key.</p>
+                    </div>
+                    
+                    <div>
+                        <div class="api-input-group">
+                            <select class="form-control provider-select" id="apiProvider">
+                                <option value="openai">OpenAI</option>
+                                <option value="anthropic">Claude</option>
+                                <option value="gemini">Gemini</option>
+                            </select>
+                            <input class="form-control api-key-input" type="password" id="apiKey" placeholder="sk-...">
+                        </div>
+                        <a class="api-guide-link" data-toggle="modal" data-target="#apiModal">How to get a key?</a>
+                    </div>
+                </div>
+
+                <!-- Right: Premium Subscription -->
+                <div class="premium-section">
+                    <div>
+                        <div class="premium-title"><i class="fa-solid fa-crown"></i> Premium Access</div>
+                        <p class="premium-desc">
+                            Don't want to mess with API keys?<br>
+                            Get <strong>unlimited access</strong> for $19/year.
+                        </p>
+                    </div>
+                    <div class="payment-options-container">
+                        <button type="button" class="btn-pay btn-stripe" onclick="window.location.href='YOUR_STRIPE_LINK_HERE'">
+                            <i class="fa-regular fa-credit-card"></i> Pay with Credit Card
+                        </button>
+                        <button type="button" class="btn-pay btn-paypal" onclick="window.location.href='YOUR_PAYPAL_LINK_HERE'">
+                            <i class="fa-brands fa-paypal"></i> Pay with PayPal
+                        </button>
+                        <button type="button" class="btn-pay btn-applepay" onclick="window.location.href='YOUR_STRIPE_LINK_HERE'">
+                            <i class="fa-brands fa-apple"></i> Apple Pay &nbsp;<span style="font-weight: 400; color: var(--text-muted);">/</span>&nbsp; <i class="fa-brands fa-google" style="margin-left: 4px;"></i> Google Pay
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <button id="submitBtn" type="submit" class="btn-submit">Rewrite & Translate</button>
+            
+            <!-- Result Display Container -->
+            <div id="resultContainer" class="result-container">
+                <div id="resultBox" class="result-box"></div>
+                <button type="button" class="btn-copy" onclick="copyResult()">
+                    <i class="fa-regular fa-copy"></i> Copy Text
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- API Guide Modal -->
+    <div class="modal fade" id="apiModal" tabindex="-1" role="dialog" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" style="font-weight: 700;">How to get your API Key</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <div class="beginner-box">
+                <strong><i class="fa-regular fa-lightbulb"></i> What is an API key?</strong><br>
+                It's a secure password that lets this app use AI directly through your account, saving you expensive monthly fees!
+            </div>
+            <p style="font-weight: 600; margin-bottom: 12px;">Select your preferred AI provider to get a key:</p>
+            <ul class="api-links-list" style="padding-left: 20px; margin-bottom: 25px;">
+                <li><strong>OpenAI:</strong> Visit <a href="https://platform.openai.com/api-keys" target="_blank" style="color:var(--accent-color); font-weight:bold;">OpenAI Platform</a>, log in, and click "+ Create new secret key".</li>
+                <li><strong>Anthropic:</strong> Visit <a href="https://console.anthropic.com/settings/keys" target="_blank" style="color:var(--accent-color); font-weight:bold;">Anthropic Console</a> and create a key.</li>
+                <li><strong>Google Gemini:</strong> Visit <a href="https://aistudio.google.com/app/apikey" target="_blank" style="color:var(--accent-color); font-weight:bold;">Google AI Studio</a> and generate a key.</li>
+            </ul>
+            <p style="margin-bottom: 12px;">Once generated, simply copy the text and paste it into our input box.</p>
+            <p style="color: var(--text-muted); font-size: 13px; margin: 0; text-align: center;">
+                <em><i class="fa-solid fa-lock"></i> Your key is stored safely in your browser and is never saved on our servers.</em>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+<script>
+    // Theme Toggle Logic
+    const toggleSwitch = document.querySelector('.theme-switch input[type="checkbox"]');
+    if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        toggleSwitch.checked = true;
+    }
+    toggleSwitch.addEventListener('change', (e) => {
+        const theme = e.target.checked ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem('theme', theme);
+    });
+
+    // API Provider Change Logic
+    document.getElementById('apiProvider').addEventListener('change', function(e) {
+        const placeholders = { 'openai': 'sk-...', 'anthropic': 'sk-ant-...', 'gemini': 'AIzaSy...' };
+        document.getElementById('apiKey').placeholder = placeholders[e.target.value];
+    });
+
+    // Free Limit LocalStorage Logic (Reset with _v2 to clear old cache)
+    const LIMIT = 5;
+    let today = new Date().toDateString();
+    let usageData = JSON.parse(localStorage.getItem('saas_usage_v2')) || { date: today, count: LIMIT };
+    
+    if (usageData.date !== today) {
+        usageData = { date: today, count: LIMIT };
+        localStorage.setItem('saas_usage_v2', JSON.stringify(usageData));
+    }
+    
+    document.getElementById('limitDisplay').innerText = usageData.count;
+
+    // Form Submit Logic
+    document.getElementById('emailForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const apiKey = document.getElementById('apiKey').value.trim();
+        const emailInput = document.getElementById('emailInput').value;
+        const targetLang = document.getElementById('targetLang').value;
+        const targetTone = document.getElementById('targetTone').value;
+        const btn = document.getElementById('submitBtn');
+        const resultContainer = document.getElementById('resultContainer');
+        const resultBox = document.getElementById('resultBox');
+
+        // Check limit
+        if (!apiKey && usageData.count <= 0) {
+            alert("You have used all your free requests for today. Please enter your API key or upgrade to Premium.");
+            return;
+        }
+
+        btn.innerText = "Generating...";
+        btn.style.opacity = "0.7";
+        btn.disabled = true;
+        resultContainer.style.display = "none";
+
+        try {
+            const response = await fetch('/api/rewrite', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    emailText: emailInput,
+                    targetLang: targetLang,
+                    targetTone: targetTone,
+                    userApiKey: apiKey
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error || 'Failed to generate content.');
+            }
+
+            resultBox.innerText = data.result;
+            resultContainer.style.display = "block";
+
+            if (!apiKey) {
+                usageData.count -= 1;
+                localStorage.setItem('saas_usage_v2', JSON.stringify(usageData));
+                document.getElementById('limitDisplay').innerText = usageData.count;
+            }
+
+        } catch (error) {
+            alert("Error: " + error.message);
+        } finally {
+            btn.innerText = "Rewrite & Translate";
+            btn.style.opacity = "1";
+            btn.disabled = false;
+        }
+    });
+
+    // Copy to Clipboard Function
+    function copyResult() {
+        const textToCopy = document.getElementById('resultBox').innerText;
+        navigator.clipboard.writeText(textToCopy).then(() => {
+            const copyBtn = document.querySelector('.btn-copy');
+            const originalHTML = copyBtn.innerHTML;
+            
+            copyBtn.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
+            copyBtn.style.backgroundColor = "var(--success-color)";
+            
+            setTimeout(() => {
+                copyBtn.innerHTML = originalHTML;
+                copyBtn.style.backgroundColor = "var(--text-main)";
+            }, 2000);
+        }).catch(err => {
+            console.error('Failed to copy text: ', err);
+            alert("Failed to copy to clipboard.");
+        });
+    }
+</script>
+
+</body>
+</html>
